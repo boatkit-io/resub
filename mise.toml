@@ -1,9 +1,9 @@
 [tools]
-go = "1.26.3"
+go = "1.27.5"
 gh = "latest"
 node = "lts"
-pnpm = "11.1.3"
-"go:github.com/thenativeweb/get-next-version" = "v0.0.0-20260427193751-283f693d1042"
+pnpm = "12.29.0"
+"go:github.com/thenativeweb/get-next-version" = "v0.0.0-20261211215828-26d316a30a21"
 
 [tasks.install]
 description = "Install workspace dependencies"

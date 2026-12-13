@@ -11,19 +11,15 @@ function standardDecoratorsTypescript(): Plugin {
                 return null;
             }
 
-            const isTsx = /\.[cm]?tsx$/.test(id);
+            const needsJsx = /\.[cm]?[tj]sx$/.test(id);
             const result = await transformAsync(code, {
                 babelrc: false,
                 configFile: false,
                 filename: id,
                 plugins: [
                     ['@babel/plugin-proposal-decorators', { version: '2023-11' }],
-                    ['@babel/plugin-transform-typescript', {
-                        allowDeclareFields: true,
-                        allExtensions: true,
-                        isTSX: isTsx,
-                    }],
-                    ['@babel/plugin-transform-react-jsx', { runtime: 'classic' }],
+                    ['@babel/plugin-transform-typescript', { onlyRemoveTypeImports: false }],
+                    ...(needsJsx ? [['@babel/plugin-transform-react-jsx', { runtime: 'classic' }]] : []),
                 ],
                 sourceMaps: true,
             });
